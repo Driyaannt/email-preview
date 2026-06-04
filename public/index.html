@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verifikasi Email - Email Readable</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="otp-card">
+      <div class="header">
+        <div class="icon-wrapper">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+        </div>
+        <h2>Verifikasi Email</h2>
+        <p>Masukkan email Anda untuk menerima kode keamanan terbaru.</p>
+      </div>
+
+      <form id="otpForm">
+        <div class="form-group">
+          <label for="emailInput">Alamat Email</label>
+          <div class="input-wrapper">
+            <input
+              type="email"
+              id="emailInput"
+              placeholder="nama@email.com"
+              required
+              autocomplete="email"
+            />
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="sendBtn">
+          <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+          <span id="btnText">Kirim Kode OTP</span>
+        </button>
+      </form>
+
+      <div id="message" class="message"></div>
+
+      <div class="info-section">
+        <div class="info-item">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+          </svg>
+          <span>Kode OTP akan dikirimkan ke alamat email yang Anda masukkan. Pastikan email yang dimasukkan benar.</span>
+        </div>
+        <div class="info-item">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+          </svg>
+          <span>Jangan bagikan kode OTP kepada siapapun. Tim kami tidak akan pernah meminta kode ini.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Kembali ke <a href="#">Beranda</a></p>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('otpForm');
+    const emailInput = document.getElementById('emailInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const btnText = document.getElementById('btnText');
+    const messageDiv = document.getElementById('message');
+
+    function showMessage(text, type) {
+      const iconSvg = type === 'success'
+        ? '<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>'
+        : '<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>';
+
+      messageDiv.innerHTML = iconSvg + '<span>' + text + '</span>';
+      messageDiv.className = 'message show ' + type;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+
+      if (!email) {
+        showMessage('Harap masukkan alamat email!', 'error');
+        return;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        showMessage('Format email tidak valid!', 'error');
+        return;
+      }
+
+      sendBtn.disabled = true;
+      btnText.textContent = 'Mengirim...';
+      sendBtn.innerHTML = '<div class="spinner"></div><span>Mengirim...</span>';
+      messageDiv.className = 'message';
+
+      try {
+        const response = await fetch('http://localhost:3000/send-otp', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ email }),
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          showMessage('Kode OTP berhasil dikirim ke email Anda!', 'success');
+          emailInput.value = '';
+        } else {
+          showMessage(data.message || 'Terjadi kesalahan dari server.', 'error');
+        }
+      } catch (error) {
+        showMessage('Gagal terhubung. Pastikan server backend berjalan.', 'error');
+        console.error(error);
+      } finally {
+        sendBtn.disabled = false;
+        btnText.textContent = 'Kirim Kode OTP';
+        sendBtn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg><span>Kirim Kode OTP</span>';
+      }
+    });
+  </script>
+</body>
+</html>

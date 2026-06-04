@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:minimax-algeng-chat-tts-us.oss-us-east-1.aliyuncs.com)",
+      "Bash(curl -s -o \"new-design.png\" \"https://minimax-algeng-chat-tts-us.oss-us-east-1.aliyuncs.com/ccv2%2F2026-06-04%2FMiniMax-M2.7%2F2052741303279563620%2Ff613c6b45d6ac4ade2c106495adf93b256e9ab10bc8fe9a14119610370569ca5..png?Expires=1780640813&OSSAccessKeyId=LTAI5tCpJNKCf5EkQHSuL9xg&Signature=M5zdZ2WpqB6WWP731eUgpfcqHMg%3D\")",
+      "Bash(curl -s -o \"email-design.png\" \"https://minimax-algeng-chat-tts-us.oss-us-east-1.aliyuncs.com/ccv2%2F2026-06-04%2FMiniMax-M2.7%2F2052741303279563620%2F95ddb7a6c1afd1e577d1d88286a1f610b986737bf50a63202ace35d70810afb5..png?Expires=1780641072&OSSAccessKeyId=LTAI5tCpJNKCf5EkQHSuL9xg&Signature=gi6rTul1FwBGnW%2Be%2FZKGfbjbEmY%3D\")",
+      "Bash(curl -s -o \"new-reference.png\" \"https://minimax-algeng-chat-tts-us.oss-us-east-1.aliyuncs.com/ccv2%2F2026-06-04%2FMiniMax-M2.7%2F2052741303279563620%2F6982c4f8dca9eabef288114a1a665767574d7730d80cc1eb1aee68f0f7e9613e..png?Expires=1780641333&OSSAccessKeyId=LTAI5tCpJNKCf5EkQHSuL9xg&Signature=vC2qrQET13z6lDoHsjzNV6Vc%2FOE%3D\")",
+      "Bash(dir \"C:\\\\Data\\\\code\\\\email-readable-cws\" /b)"
+    ]
+  }
+}

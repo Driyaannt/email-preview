@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Kode OTP Anda</title>
+    <style>
+      /* Reset */
+      body {
+        margin: 0;
+        padding: 0;
+        -webkit-text-size-adjust: 100%;
+        -ms-text-size-adjust: 100%;
+      }
+      /* predictable sizing and prevent horizontal overflow on small screens */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 100%;
+        overflow-x: hidden;
+      }
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .logo-wrap {
+        text-align: left;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* Container */
+      .email-bg {
+        background-color: #eef2ff;
+        padding: 24px;
+        width: 100%;
+      }
+      .email-container {
+        max-width: 680px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      /* Card */
+      .card {
+        background: #ffffff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 6px 18px rgba(16, 24, 40, 0.06);
+      }
+      .banner {
+        position: relative;
+        min-height: 88px;
+        padding: 16px 24px 12px;
+        background: linear-gradient(90deg, #19384c 0%, #071a29 100%);
+        overflow: hidden;
+      }
+      .banner::after {
+        content: "";
+        position: absolute;
+        right: -18px;
+        top: -16px;
+        width: 126px;
+        height: 126px;
+        border-radius: 999px;
+        border: 6px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 0 0 14px rgba(255, 255, 255, 0.04);
+      }
+      .banner::before {
+        content: "";
+        position: absolute;
+        right: 34px;
+        top: 34px;
+        width: 52px;
+        height: 52px;
+        border-radius: 999px;
+        border: 4px solid rgba(255, 255, 255, 0.08);
+      }
+      .banner-logo {
+        position: relative;
+        z-index: 1;
+        padding-top: 8px;
+        width: 170px;
+        height: auto;
+      }
+      .card-header {
+        background: linear-gradient(90deg, #2b6ef6, #6b8df6);
+        color: #fff;
+        padding: 22px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .brand-logo {
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+        display: block;
+      }
+      .brand-title {
+        font-size: 18px;
+        font-weight: 700;
+      }
+      .email-logo {
+        width: 150px;
+        height: auto;
+        display: inline-block;
+        margin: 0 auto;
+        border-radius: 6px;
+        background: #ffffff;
+        padding: 6px;
+        box-shadow: 0 4px 12px rgba(16, 24, 40, 0.08);
+      }
+      .card-body {
+        padding: 28px;
+        color: #111827;
+        font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      }
+      .section-title {
+        margin: 0 0 12px 0;
+        font-size: 18px;
+        line-height: 1.2;
+        color: #111827;
+      }
+      .download-section {
+        margin-top: 22px;
+        padding-top: 22px;
+        border-top: 1px solid #e2e8f0;
+      }
+      .store-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+      .store-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 0;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
+      }
+      .store-badge img {
+        display: block;
+        width: 156px;
+        height: auto;
+      }
+      .contact-section {
+        margin-top: 22px;
+      }
+      .contact-block {
+        margin-top: 8px;
+        color: #334155;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .contact-link {
+        color: #2563eb;
+        font-weight: 600;
+      }
+      .footer-note {
+        margin-top: 22px;
+        padding: 18px 16px;
+        background: #edf2f7;
+        color: #475569;
+        font-size: 13px;
+        line-height: 1.6;
+        text-align: center;
+      }
+
+      h1 {
+        margin: 0 0 6px 0;
+        font-size: 22px;
+        color: #0f172a;
+      }
+      .subtitle {
+        margin: 0 0 18px 0;
+        color: #475569;
+        font-size: 14px;
+      }
+
+      .lead {
+        margin-top: 0;
+        margin-bottom: 18px;
+        color: #334155;
+        line-height: 1.5;
+      }
+
+      /* OTP box */
+      .otp {
+        background: #f8fafc;
+        border: 1px solid #eef2ff;
+        padding: 18px;
+        border-radius: 8px;
+        text-align: center;
+        margin: 18px 0;
+      }
+      .otp .label {
+        font-size: 12px;
+        color: #64748b;
+        margin-bottom: 8px;
+      }
+      .otp .code {
+        font-family: "Courier New", Courier, monospace;
+        font-size: 32px;
+        letter-spacing: 4px;
+        color: #0f172a;
+        margin: 0;
+      }
+      .otp .expiry {
+        margin-top: 8px;
+        font-size: 13px;
+        color: #64748b;
+      }
+
+      .notice {
+        background: #fff7ed;
+        border: 1px solid #ffedd5;
+        padding: 12px 14px;
+        border-radius: 6px;
+        color: #92400e;
+        font-size: 13px;
+        margin: 14px 0;
+      }
+
+      .info {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        color: #475569;
+        font-size: 13px;
+      }
+      .info svg {
+        width: 20px;
+        height: 20px;
+        flex: 0 0 20px;
+        fill: #2563eb;
+      }
+
+      .card-footer {
+        padding: 18px;
+        background: #f8fafc;
+        color: #6b7280;
+        font-size: 13px;
+        text-align: center;
+      }
+
+      @media (max-width: 480px) {
+        .card-body {
+          padding: 16px 16px 18px;
+        }
+        .banner {
+          min-height: 78px;
+          padding: 12px 16px 8px;
+        }
+        .banner-logo {
+          width: 132px;
+          padding-top: 6px;
+        }
+        .otp .code {
+          font-size: 26px;
+        }
+        .brand-title {
+          font-size: 16px;
+        }
+        .email-logo {
+          width: 120px;
+        }
+        .email-bg {
+          padding: 10px;
+        }
+        .section-title {
+          font-size: 17px;
+          margin-bottom: 10px;
+        }
+        .download-section,
+        .contact-section {
+          margin-top: 18px;
+          padding-top: 18px;
+        }
+        .store-row {
+          flex-direction: column;
+          align-items: center;
+          gap: 10px;
+          margin-top: 8px;
+        }
+        .store-badge {
+          width: 100%;
+          max-width: 240px;
+        }
+        .store-badge img {
+          width: 100%;
+        }
+        .contact-block {
+          margin-top: 6px;
+          font-size: 13px;
+          line-height: 1.45;
+        }
+        .contact-link {
+          display: inline-block;
+          margin-top: 2px;
+          word-break: break-word;
+        }
+        .footer-note {
+          margin-top: 18px;
+          padding: 14px 12px;
+          font-size: 12px;
+          line-height: 1.5;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="email-bg">
+      <div class="email-container">
+        <div class="card" role="article" aria-label="Email Verifikasi">
+          <div class="banner">
+            <img
+              src="https://cws-leaderboard.kelava.id/images/ciputra-logo.png"
+              alt="Ciputra Points"
+              class="banner-logo"
+            />
+          </div>
+
+          <div class="card-body">
+            <h1>Kode Verifikasi</h1>
+            <p class="subtitle">Verifikasi kode OTP Anda</p>
+
+            <p class="lead">
+              Halo! Kami menerima permintaan untuk mengirimkan kode OTP.
+              Masukkan kode di bawah ini untuk melanjutkan proses verifikasi
+              login Anda.
+            </p>
+
+            <div
+              class="otp"
+              role="presentation"
+              style="padding: 22px; background: #eef5ff; border-radius: 8px"
+            >
+              <div class="label" style="margin-bottom: 12px">
+                Masukkan kode OTP berikut
+              </div>
+              <div
+                style="
+                  background: #ffffff;
+                  display: inline-block;
+                  padding: 12px 28px;
+                  border-radius: 6px;
+                  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+                "
+              >
+                <p
+                  class="code"
+                  style="
+                    margin: 0;
+                    font-size: 34px;
+                    letter-spacing: 6px;
+                    font-weight: 600;
+                    color: #0f172a;
+                  "
+                >
+                  {{OTP_CODE}}
+                </p>
+              </div>
+              <div class="expiry" style="margin-top: 12px">
+                Berlaku selama <strong>10 menit</strong>
+              </div>
+            </div>
+
+            <div class="notice">
+              <strong>Peringatan Keamanan:</strong> Jangan bagikan kode ini
+              kepada siapa pun. Tim kami tidak akan pernah meminta kode
+              verifikasi Anda.
+            </div>
+
+            <div class="info" style="margin-top: 12px">
+              <svg
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"
+                />
+              </svg>
+              <div>
+                Jika Anda tidak merasa meminta kode ini, abaikan email ini atau
+                hubungi tim support kami.
+              </div>
+            </div>
+
+            <div class="download-section">
+              <h2 class="section-title">Download Aplikasi Ciputra Points</h2>
+              <div class="store-row">
+                <a
+                  class="store-badge"
+                  href="https://apps.apple.com/id/app/ciputra-points/id1668778531"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img
+                    src="https://malciputratangerang.com/wp-content/themes/malciputra/img/Download_on_the_App_Store_Badge.svg"
+                    alt="Download on the App Store"
+                  />
+                </a>
+                <a
+                  class="store-badge play"
+                  href="https://play.google.com/store/apps/details?id=com.kelava.cws"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img
+                    src="https://malciputratangerang.com/wp-content/themes/malciputra/img/Google_Play_Store_badge_EN.svg"
+                    alt="Get it on Google Play"
+                  />
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-section">
+              <h2 class="section-title">Hubungi Kami</h2>
+              <div class="contact-block">
+                Kontak Ciputra Tangerang
+                <a class="contact-link" href="tel:081288370006"
+                  >0812-8837-0006</a
+                >
+                <br />
+                Email Ciputra Tangerang
+                <!-- <a
+                  class="contact-link"
+                  href="mailto:ciputraworldsby@ciputra.com"
+                  >ciputraworldsby@ciputra.com</a
+                > -->
+                <a class="contact-link" href="mailto:diantiavolut@gmail.com"
+                  >diantiavolut@gmail.com</a
+                >
+              </div>
+            </div>
+
+            <div class="footer-note">
+              Email ini dikirim secara otomatis dan harap tidak membalas email
+              ini.
+              <br />
+              © {{YEAR}} Mal Ciputra CitraRaya Tangerang. All Rights Reserved.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
